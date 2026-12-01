@@ -1,0 +1,37 @@
+<resources>
+
+    <!-- ================= MAIN APP THEME ================= -->
+    <style name="Theme.MediCareConnect"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Primary Colors -->
+        <item name="colorPrimary">#6A1B9A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <item name="colorSecondary">#9C27B0</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">#6A1B9A</item>
+
+        <!-- Toolbar style -->
+        <item name="toolbarStyle">@style/Widget.MediCare.Toolbar</item>
+
+    </style>
+
+
+    <!-- ================= SPLASH THEME ================= -->
+    <style name="Theme.Splash"
+        parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+
+
+    <!-- ================= CUSTOM TOOLBAR STYLE ================= -->
+    <style name="Widget.MediCare.Toolbar"
+        parent="Widget.Material3.Toolbar">
+        <item name="android:background">#6A1B9A</item>
+        <item name="titleTextColor">#FFFFFF</item>
+    </style>
+
+</resources>

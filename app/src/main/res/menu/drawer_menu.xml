@@ -1,0 +1,13 @@
+<!-- res/menu/drawer_menu.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_doctor_info"
+            android:title="Doctor Information"
+            android:icon="@drawable/ic_doctor"/>
+        <item
+            android:id="@+id/nav_other"
+            android:title="Other Menu"
+            android:icon="@drawable/ic_other"/>
+    </group>
+</menu>

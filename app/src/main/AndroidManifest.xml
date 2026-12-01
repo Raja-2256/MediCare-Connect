@@ -1,0 +1,105 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.medicareconnect">
+
+    <!-- 🌐 Internet & Network -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- 📞 Emergency Call -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.CAMERA"/>
+
+    <!-- 📱 Telephony hardware optional (warning fix) -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <!-- 🔔 Notifications (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 🔥 Foreground Service (Base + Android 14 Data Sync) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.INTERNET"/><!-- Optional: for background updates -->
+
+    <application
+        android:allowBackup="true"
+        android:label="MediCare Connect"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MediCareConnect">
+
+        <!-- 🚀 Splash Screen -->
+        <activity
+            android:name=".SplashActivity"
+            android:theme="@style/Theme.Splash"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+        </activity>
+
+        <!-- 🔐 Authentication -->
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
+
+        <!-- 🧑‍⚕️ Dashboards -->
+        <activity android:name=".PatientDashboardActivity" android:exported="false" />
+        <activity android:name=".DoctorDashboardActivity" android:exported="false" />
+        <activity android:name=".AdminDashboardActivity" android:exported="false" />
+
+        <!-- 👤 Patient -->
+        <activity android:name=".PatientProfileFormActivity" android:exported="false" />
+        <activity android:name=".PatientProfileViewActivity" android:exported="false" />
+        <activity android:name=".PatientAppointmentActivity" android:exported="false" />
+        <activity android:name=".PatientViewAppointmentActivity" android:exported="false" />
+
+        <!-- 👨‍⚕️ Doctor -->
+        <activity android:name=".DoctorProfileFormActivity" android:exported="false" />
+        <activity android:name=".DoctorProfileViewActivity" android:exported="false" />
+        <activity android:name=".DoctorAppointmentsActivity" android:exported="false" />
+        <activity android:name=".DoctorRatingActivity" android:exported="false" />
+        <activity android:name=".AppointmentDashboardActivity"/>
+        <activity android:name=".DoctorPatientLocationActivity" />
+        <activity android:name=".DoctorLocationActivity" />
+        <activity android:name=".DoctorInformationActivity"/>
+        <activity android:name=".HospitalInfoActivity" />
+
+        <!-- ⚠️ No Internet -->
+        <activity
+            android:name=".NoInternetActivity"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:exported="false" />
+        <activity android:name=".PatientMapActivity" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBFd09CUE2CtQhL5sgUN4AV0Wstra-lsqg"/>
+
+        <!-- ❌ OLD Network Receiver REMOVED (deprecated) -->
+        <!-- Use WorkManager / Firebase instead -->
+
+        <!-- 🔔 Foreground Notification Service -->
+        <service
+            android:name=".DynamicNotificationService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- 🗄️ Patient Content Provider (Emergency details only) -->
+        <provider
+            android:name="com.example.medicareconnect.provider.PatientContentProvider"
+            android:authorities="com.example.medicareconnect.provider"
+            android:exported="false" />
+
+    </application>
+</manifest>

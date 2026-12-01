@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "883007065838",
+    "project_id": "medicare-connect-dd182",
+    "storage_bucket": "medicare-connect-dd182.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:883007065838:android:cd6f3735a120c8641dadff",
+        "android_client_info": {
+          "package_name": "com.example.medicareconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFd09CUE2CtQhL5sgUN4AV0Wstra-lsqg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
